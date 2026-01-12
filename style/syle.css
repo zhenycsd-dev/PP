@@ -1,0 +1,378 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+/* Боковая панель */
+.sidebar {
+    width: 320px;
+    background-color: #ffffff;
+    border-right: 1px solid #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+    overflow-y: auto;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+.logo {
+    padding: 25px 20px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #eaeaea;
+    background-color: #f9f9f9;
+}
+
+.logo-icon {
+    font-size: 28px;
+    color: #3498db;
+    margin-right: 12px;
+}
+
+.logo h1 {
+    font-size: 22px;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.section {
+    padding: 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.section h2 {
+    font-size: 16px;
+    color: #7f8c8d;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.menu-item, .filter-item, .level-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.menu-item:hover, .filter-item:hover, .level-item:hover {
+    background-color: #f5f7fa;
+}
+
+.menu-item.active {
+    background-color: #e8f4fc;
+    color: #2980b9;
+    font-weight: 500;
+}
+
+.menu-icon {
+    font-size: 18px;
+    width: 30px;
+    color: #7f8c8d;
+}
+
+.menu-item.active .menu-icon {
+    color: #2980b9;
+}
+
+.checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #bdc3c7;
+    border-radius: 4px;
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.checkbox.checked {
+    background-color: #3498db;
+    border-color: #3498db;
+}
+
+.checkbox.checked:after {
+    content: '✓';
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.level-indicator {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin-right: 12px;
+    border: 2px solid #bdc3c7;
+    position: relative;
+}
+
+.level-item.active .level-indicator {
+    border-color: #2ecc71;
+}
+
+.level-item.active .level-indicator:after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background-color: #2ecc71;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.level-item.easy.active .level-indicator {
+    border-color: #2ecc71;
+}
+
+.level-item.easy.active .level-indicator:after {
+    background-color: #2ecc71;
+}
+
+.level-item.medium.active .level-indicator {
+    border-color: #f39c12;
+}
+
+.level-item.medium.active .level-indicator:after {
+    background-color: #f39c12;
+}
+
+.level-item.hard.active .level-indicator {
+    border-color: #e74c3c;
+}
+
+.level-item.hard.active .level-indicator:after {
+    background-color: #e74c3c;
+}
+
+.divider {
+    height: 1px;
+    background-color: #eaeaea;
+    margin: 15px 0;
+}
+
+.territory-info {
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
+.territory-info h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.territory-info p {
+    font-size: 14px;
+    color: #7f8c8d;
+    line-height: 1.5;
+}
+
+.save-btn {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    margin: 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.save-btn:hover {
+    background-color: #2980b9;
+}
+
+.save-icon {
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+.zoning-list {
+    list-style: none;
+}
+
+.zoning-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.zoning-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    margin-right: 12px;
+}
+
+.zoning-color.permitted {
+    background-color: #2ecc71;
+}
+
+.zoning-color.routes {
+    background-color: #3498db;
+}
+
+.zoning-color.traditional {
+    background-color: #EFC978;
+}
+
+.zoning-color.protected {
+    background-color: #e74c3c;
+}
+
+.footer {
+    padding: 20px;
+    font-size: 12px;
+    color: #95a5a6;
+    text-align: center;
+    border-top: 1px solid #f0f0f0;
+    margin-top: auto;
+}
+
+/* Основная область с картой */
+.main-content {
+    flex: 1;
+    margin-left: 320px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.map-header {
+    margin-bottom: 30px;
+}
+
+.map-header h2 {
+    font-size: 28px;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.map-header p {
+    font-size: 16px;
+    color: #7f8c8d;
+}
+
+/* Область для отображения картинок */
+.image-container {
+    flex: 1;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 600px;
+}
+
+.image-display {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background-color: #f9f9f9;
+    border-bottom: 1px solid #eee;
+}
+
+.image-display svg {
+    max-width: 100%;
+    max-height: 500px;
+    width: auto;
+    height: auto;
+}
+
+.image-placeholder {
+    text-align: center;
+    color: #95a5a6;
+    padding: 60px;
+}
+
+.image-placeholder i {
+    font-size: 64px;
+    margin-bottom: 20px;
+    color: #bdc3c7;
+}
+
+.image-placeholder h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #7f8c8d;
+}
+
+.image-placeholder p {
+    font-size: 16px;
+    color: #7f8c8d;
+    line-height: 1.6;
+}
+
+.image-info {
+    padding: 25px;
+    background-color: white;
+}
+
+.image-info h3 {
+    font-size: 20px;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.image-info p {
+    font-size: 16px;
+    color: #7f8c8d;
+    line-height: 1.6;
+}
+
+.current-selection {
+    background-color: #f8f9fa;
+    padding: 15px 25px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #2c3e50;
+}
+
+.current-selection strong {
+    color: #3498db;
+}
+
+/* Стили для разных состояний */
+.easy-mode .image-container {
+    border-top: 5px solid #2ecc71;
+}
+
+.medium-mode .image-container {
+    border-top: 5px solid #f39c12;
+}
+
+.hard-mode .image-container {
+    border-top: 5px solid #e74c3c;
+}

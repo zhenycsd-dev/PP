@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Национальный парк "Приэльбрусье"</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style/syle.css">  
+    <script src="script/like.js"></script>
+
+</head>
+<body>
+    <!-- Боковая панель -->
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-mountain logo-icon"></i>
+            <h1>Режим</h1>
+        </div>
+        
+        <div class="section">
+            <h2>Навигация</h2>
+            <div class="menu-item active" id="view-zones">
+                <i class="fas fa-eye menu-icon"></i>
+                <span>Просмотр зон</span>
+            </div>
+            <div class="menu-item" id="build-route">
+                <i class="fas fa-route menu-icon"></i>
+                <span>Показать маршрут</span>
+            </div>
+            <div class="menu-item" id="info-points">
+                <i class="fas fa-info-circle menu-icon"></i>
+                <span>Информация о точках</span>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Фильтры</h2>
+            <div class="filter-item" data-filter="permitted">
+                <div class="checkbox checked"></div>
+                <span>Показать разрешенные зоны</span>
+            </div>
+            <div class="filter-item" data-filter="routes">
+                <div class="checkbox checked"></div>
+                <span>Построить маршрут</span>
+            </div>
+            <div class="filter-item" data-filter="camps">
+                <div class="checkbox"></div>
+                <span>Показать стоянки</span>
+            </div>
+            <div class="filter-item" data-filter="viewpoints">
+                <div class="checkbox checked"></div>
+                <span>Показать смотровые точки</span>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Уровень маршрута</h2>
+            <div class="level-item easy active" data-level="easy">
+                <div class="level-indicator"></div>
+                <span>легкий</span>
+            </div>
+            <div class="level-item medium" data-level="medium">
+                <div class="level-indicator"></div>
+                <span>средний</span>
+            </div>
+            <div class="level-item hard" data-level="hard">
+                <div class="level-indicator"></div>
+                <span>сложный</span>
+            </div>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="territory-info">
+            <h3>Территория маршрута</h3>
+            <p>Национальный парк "Приэльбрусье", Кабардино-Балкарская Республика</p>
+        </div>
+        
+        <button class="save-btn">
+            <i class="fas fa-save save-icon"></i>
+            Сохранить
+        </button>
+        
+        <div class="section">
+            <h2>Функциональное зонирование</h2>
+            <ul class="zoning-list">
+                <li class="zoning-item">
+                    <div class="zoning-color permitted"></div>
+                    <span>разрешенные зоны</span>
+                </li>
+                <li class="zoning-item">
+                    <div class="zoning-color routes"></div>
+                    <span>экскурсионно-познавательные маршруты</span>
+                </li>
+                <li class="zoning-item">
+                    <div class="zoning-color traditional"></div>
+                    <span>зона традиционного природопользования</span>
+                </li>
+                <li class="zoning-item">
+                    <div class="zoning-color protected"></div>
+                    <span>охраняемая зона</span>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p>Активация Windows<br>Штабные направления. Минфинда</p>
+        </div>
+    </div>
+    
+    <!-- Основная область с картой -->
+    <div class="main-content">
+        <div class="map-header">
+            <h2>Карта национального парка "Приэльбрусье"</h2>
+            <p>Интерактивная карта маршрутов и зон парка</p>
+        </div>
+        
+        <!-- Область для отображения картинок -->
+        <div class="image-container">
+            <div class="image-display" id="imageDisplay">
+                <!-- Здесь будут появляться SVG картинки -->
+                <div class="image-placeholder">
+                    <i class="fas fa-mountain"></i>
+                    <h3>Карта не загружена</h3>
+                    <p>Выберите режим, фильтры и уровень маршрута для отображения карты</p>
+                </div>
+            </div>
+            
+            <div class="image-info">
+                <h3 id="currentImageTitle">Карта национального парка</h3>
+                <p id="currentImageDescription">Для отображения карты выберите параметры в левой панели.</p>
+                <div class="current-selection" id="currentSelection">
+                    Текущий выбор: <strong>Просмотр зон</strong>, <strong>легкий</strong> уровень, 
+                    фильтры: <strong>разрешенные зоны, маршруты, смотровые точки</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
